@@ -1,0 +1,22 @@
+{
+  "ecosystem_high_frequency_packages": {
+    "arc": true,
+    "out": "tests/conformance/ecosystem_high_frequency_packages.out",
+    "src": "tests/conformance/ecosystem_high_frequency_packages.zan"
+  },
+  "jobs_claim_atomic": {
+    "arc": true,
+    "out": "tests/conformance/jobs_claim_atomic.out",
+    "src": "tests/conformance/jobs_claim_atomic.zan"
+  },
+  "jobs_concurrency_resilience": {
+    "arc": true,
+    "out": "tests/conformance/jobs_concurrency_resilience.out",
+    "src": "tests/conformance/jobs_concurrency_resilience.zan"
+  },
+  "jobs_scheduler": {
+    "arc": true,
+    "out": "tests/conformance/jobs_scheduler.out",
+    "src": "tests/conformance/jobs_scheduler.zan"
+  }
+}
