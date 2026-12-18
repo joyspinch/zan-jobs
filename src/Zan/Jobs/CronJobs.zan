@@ -70,7 +70,8 @@ public class CronJobs {
             if (this.stopped) { return false; }
             JobRecord record = this.storage.Find(id);
             if (record == null || !CronJobs.IsSchedule(record)) { return false; }
-            record = record.Copy();
+            JobRecord copy = record.Copy();
+            record = copy;
             record.state = JobState.Deleted;
             record.runAt = 0;
             record.args = "";
@@ -85,7 +86,8 @@ public class CronJobs {
             if (this.stopped) { return false; }
             JobRecord record = this.storage.Find(id);
             if (record == null || !CronJobs.IsSchedule(record) || record.state == JobState.Processing) { return false; }
-            record = record.Copy();
+            JobRecord copy = record.Copy();
+            record = copy;
             record.runAt = DateTime.GetCurrentUnixMilliseconds();
             record.endAt = 0;
             this.storage.Append(record);
@@ -149,7 +151,8 @@ public class CronJobs {
         lock (this.syncLock) {
             JobRecord record = this.storage.Find(id);
             if (record == null || !CronJobs.IsDue(record, dueAt)) { return null; }
-            record = record.Copy();
+            JobRecord copy = record.Copy();
+            record = copy;
             if (CronJobs.ReadCron(record.cron, record.cronHostingDays) == null) {
                 record.state = JobState.Scheduled;
                 record.runAt = 0;
@@ -182,7 +185,8 @@ public class CronJobs {
             // A callback may remove or replace its schedule. Its old outcome
             // must not overwrite that change.
             if (record == null || record.state != JobState.Processing) { return; }
-            record = record.Copy();
+            JobRecord copy = record.Copy();
+            record = copy;
             long now = DateTime.GetCurrentUnixMilliseconds();
             record.endAt = now;
             if (result == null) { result = JobResult.Fail("handler returned null result"); }
