@@ -13,6 +13,7 @@ namespace Zan.Jobs;
 //
 // **一次失败不会拖垮 worker**：处理器抛异常会被捕获，按"可重试失败"
 // 处理，而不是让 worker 线程死掉。
+[ThreadSafe]
 public class JobWorker {
     JobStorage storage;
     JobRegistry registry;
