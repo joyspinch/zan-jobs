@@ -190,4 +190,4 @@ conformance `jobs_scheduler`：成功路径 / 未注册任务名在入队时拒�
 
 ## 放置
 
-`packages/Zan.Jobs` —— 命名空间 `Zan.Jobs`。不依赖 `Zan.Hosting` 或 `Zan.Data`。
+`.zan-packages/Zan.Jobs` —— 命名空间 `Zan.Jobs`。不依赖 `Zan.Hosting` 或 `Zan.Data`。
