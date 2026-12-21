@@ -108,9 +108,8 @@ public class JobRegistry {
     // 已注册的任务名。
     public List<string> Names() {
         lock (this.syncLock) {
-            List<string> names = new List<string>();
-            List<string> keys = this.handlers.Keys;
-            for (int i = 0; i < keys.Count; i++) { names.Add(keys[i]); }
+            List<string> names = new List<string>(this.handlers.Count);
+            foreach (string k in this.handlers) { names.Add(k); }
             return names;
         }
     }

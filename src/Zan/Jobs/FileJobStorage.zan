@@ -246,11 +246,10 @@ public class FileJobStorage : JobStorage {
     }
 
     private List<JobRecord> SnapshotInternal() {
-        List<JobRecord> items = new List<JobRecord>();
-        List<string> keys = this.index.Keys;
-        for (int i = 0; i < keys.Count; i++) {
-            JobRecord r;
-            if (this.index.TryGetValue(keys[i], out r)) {
+        List<JobRecord> items = new List<JobRecord>(this.index.Count);
+        foreach (string k in this.index) {
+            JobRecord r = null;
+            if (this.index.TryGetValue(k, out r) && r != null) {
                 items.Add(r);
             }
         }
